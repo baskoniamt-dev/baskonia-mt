@@ -99,19 +99,45 @@ jobs:
           PORT="${PORT:-22}"
           REMOTE_DIR="$(trim "$IONOS_REMOTE_DIR")"
 
-          export SSHPASS="$IONOS_SFTP_PASSWORD"
+          PASS="${IONOS_SFTP_PASSWORD//$'\r'/}"
+          PASS="${PASS%$'\n'}"
+          export SSHPASS="$PASS"
 
           echo "Verificando conexion SFTP contra IONOS (puerto $PORT)..."
-          if ! sshpass -e sftp -P "$PORT" \
+          if ! SFTP_OUT="$(sshpass -e sftp -P "$PORT" \
+            -o BatchMode=no \
             -o StrictHostKeyChecking=no \
             -o UserKnownHostsFile=/dev/null \
             -o PubkeyAuthentication=no \
             -o PreferredAuthentications=password,keyboard-interactive \
             -o ConnectTimeout=15 \
-            -b - "${USER}@${HOST}" <<< "pwd"; then
+            -b - "${USER}@${HOST}" <<< "pwd" 2>&1)"; then
+            echo "$SFTP_OUT"
             echo "::error::Fallo la autenticacion SFTP con IONOS. Comprueba IONOS_SFTP_HOST, IONOS_SFTP_USER e IONOS_SFTP_PASSWORD en el environment 'prod'."
             exit 1
           fi
+          echo "$SFTP_OUT"
+
+          REMOTE_PWD="$(printf '%s\n' "$SFTP_OUT" | sed -n 's/^Remote working directory: //p' | tail -n 1)"
+          REMOTE_PWD="$(trim "${REMOTE_PWD:-}")"
+          if [ "$REMOTE_PWD" != "/" ]; then
+            REMOTE_PWD="${REMOTE_PWD%/}"
+          fi
+
+          if [ "$REMOTE_DIR" = "/" ] || [ "$REMOTE_DIR" = "." ]; then
+            TARGET_DIR="${REMOTE_PWD:-/}"
+          elif [ -n "$REMOTE_PWD" ] && [ "$REMOTE_PWD" != "/" ] && [[ "$REMOTE_DIR" = /* ]] && [[ "$REMOTE_DIR" != "$REMOTE_PWD"* ]]; then
+            TARGET_DIR="${REMOTE_PWD}${REMOTE_DIR}"
+          elif [[ "$REMOTE_DIR" != /* ]]; then
+            if [ -n "$REMOTE_PWD" ] && [ "$REMOTE_PWD" != "/" ]; then
+              TARGET_DIR="${REMOTE_PWD}/${REMOTE_DIR}"
+            else
+              TARGET_DIR="/${REMOTE_DIR}"
+            fi
+          else
+            TARGET_DIR="$REMOTE_DIR"
+          fi
+          echo "Directorio destino resuelto en SFTP: $TARGET_DIR"
 
           MIRROR_OPTS="--reverse --verbose --no-perms --no-umask --parallel=1"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
@@ -122,16 +148,17 @@ jobs:
             MIRROR_OPTS="$MIRROR_OPTS --delete"
           fi
           MKDIR_CMD=""
-          if [ "$REMOTE_DIR" != "/" ] && [ "$REMOTE_DIR" != "." ]; then
-            MKDIR_CMD="mkdir -f -p \"$REMOTE_DIR\""
+          if [ "$TARGET_DIR" != "/" ] && [ "$TARGET_DIR" != "." ]; then
+            MKDIR_CMD="mkdir -f -p \"$TARGET_DIR\""
           fi
 
-          lftp -u "${USER},DUMMY" "sftp://${HOST}:${PORT}" <<EOF
+          lftp <<EOF
           set cmd:fail-exit yes
-          set sftp:connect-program "sshpass -e ssh -a -x -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive"
+          set sftp:connect-program "sshpass -e ssh -a -x -o BatchMode=no -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive"
           set net:max-retries 2
           set net:reconnect-interval-base 5
+          open -u "${USER},DUMMY" "sftp://${HOST}:${PORT}"
           $MKDIR_CMD
-          mirror $MIRROR_OPTS ./dist "$REMOTE_DIR" --exclude-glob .well-known/ --exclude-glob logs/ --exclude-glob cgi-bin/ --exclude-glob clickandbuilds/ --exclude-glob .htaccess
+          mirror $MIRROR_OPTS ./dist "$TARGET_DIR" --exclude-glob .well-known/ --exclude-glob logs/ --exclude-glob cgi-bin/ --exclude-glob clickandbuilds/ --exclude-glob .htaccess
           bye
           EOF
