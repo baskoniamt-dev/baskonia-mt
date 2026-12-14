@@ -42,6 +42,12 @@ export interface SupabaseRuntimeConfig {
   anonKey: string;
 }
 
+export function isSupabaseEnvConfigured(): boolean {
+  const envUrl = import.meta.env.PUBLIC_SUPABASE_URL || '';
+  const envKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+  return envUrl.startsWith('http') && envKey.length > 20;
+}
+
 export function getSupabaseConfig(): SupabaseRuntimeConfig | null {
   const envUrl = import.meta.env.PUBLIC_SUPABASE_URL || '';
   const envKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';

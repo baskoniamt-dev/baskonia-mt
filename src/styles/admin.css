@@ -140,6 +140,46 @@ dialog.dialog-wide[open] { max-width: 960px; width: min(96vw, 960px); }
 .conn-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4cd97b; }
 
 .adm-wrap { max-width: 1360px; margin: 0 auto; padding: 1.6rem clamp(16px, 4vw, 48px); }
+.adm-auth-gate[hidden], .adm-wrap[hidden] { display: none !important; }
+.adm-auth-gate {
+  min-height: calc(100vh - 96px);
+  display: grid;
+  place-items: center;
+  padding: 2rem clamp(16px, 4vw, 48px);
+}
+.adm-auth-card {
+  width: min(100%, 440px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--yellow);
+  border-radius: var(--r);
+  padding: 1.75rem;
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.35);
+}
+.adm-auth-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .75rem; }
+.adm-auth-head img {
+  width: 46px; height: 46px; border-radius: 10px;
+  background: var(--cream); padding: 4px; object-fit: contain; border: 1px solid var(--line);
+}
+.adm-auth-head span {
+  display: block; font-family: var(--serif); font-style: italic;
+  font-size: .78rem; color: var(--muted);
+}
+.adm-auth-head h2 {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: 1.65rem; letter-spacing: .02em; line-height: 1.05;
+}
+.adm-auth-desc { font-size: .88rem; color: var(--muted); margin-bottom: 1.15rem; }
+.adm-pass-wrap { position: relative; display: flex; align-items: center; }
+.adm-pass-wrap input { padding-right: 4.8rem; }
+.adm-pass-toggle {
+  position: absolute; right: .45rem;
+  background: var(--cream); border: 1px solid var(--line); border-radius: 7px;
+  padding: .24rem .55rem; font-size: .72rem; font-weight: 800;
+  color: var(--ink); cursor: pointer;
+}
+.adm-pass-toggle:hover { background: var(--yellow); border-color: var(--yellow-2); }
+.adm-auth-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1.1rem; }
 
 /* KPIs */
 .adm-kpis {

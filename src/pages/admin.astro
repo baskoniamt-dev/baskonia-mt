@@ -44,7 +44,38 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
     </div>
   </header>
 
-  <main class="adm-wrap" id="admMainWrap">
+  <section id="authGate" class="adm-auth-gate" hidden aria-labelledby="authTitle">
+    <div class="adm-auth-card">
+      <div class="adm-auth-head">
+        <img src={`${base}img/logo.png`} alt="Baskonia Mendi Taldea">
+        <div>
+          <span>Baskonia Mendi Taldea · 1913</span>
+          <h2 id="authTitle">Acceso Backoffice · BMT</h2>
+        </div>
+      </div>
+      <p class="adm-auth-desc">Inicia sesión con tu cuenta autorizada de la Junta Directiva para gestionar actividades, galería y socios.</p>
+      <form id="authForm">
+        <div class="f-group">
+          <label for="auth-email">Correo electrónico</label>
+          <input id="auth-email" name="email" type="email" required autocomplete="username" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="f-group">
+          <label for="auth-pass">Contraseña</label>
+          <div class="adm-pass-wrap">
+            <input id="auth-pass" name="password" type="password" required autocomplete="current-password" enterkeyhint="done">
+            <button type="button" id="toggleAuthPassBtn" class="adm-pass-toggle" aria-pressed="false" aria-controls="auth-pass">Mostrar</button>
+          </div>
+        </div>
+        <div id="authErr" class="adm-notice bad" role="alert" style="display:none"></div>
+        <div class="adm-auth-actions">
+          <button type="button" id="authClearSupaBtn" class="btn-adm btn-adm--edit" style="display:none">Volver a modo local</button>
+          <button type="submit" id="authSubmitBtn" class="btn-adm btn-adm--primary">Iniciar sesión</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="adm-wrap" id="admMainWrap" hidden>
     <section class="adm-kpis" aria-label="Resumen del club">
       <div class="adm-kpi">
         <div class="adm-kpi__val" id="kpiActs">0</div>
@@ -274,27 +305,6 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
       </div>
     </section>
   </main>
-
-  <!-- LOGIN SUPABASE DIALOG (FASE 0) -->
-  <dialog id="authDialog" aria-labelledby="authTitle">
-    <h2 id="authTitle" style="font-family:var(--display);text-transform:uppercase;font-size:1.65rem;margin-bottom:.4rem">Acceso Backoffice · BMT</h2>
-    <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem">Inicia sesión con tu cuenta autorizada de la Junta Directiva en Supabase Auth.</p>
-    <form id="authForm">
-      <div class="f-group">
-        <label for="auth-email">Correo electrónico</label>
-        <input id="auth-email" type="email" required autocomplete="email">
-      </div>
-      <div class="f-group">
-        <label for="auth-pass">Contraseña</label>
-        <input id="auth-pass" type="password" required autocomplete="current-password">
-      </div>
-      <div id="authErr" class="adm-notice bad" style="display:none"></div>
-      <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem">
-        <button type="button" id="authClearSupaBtn" class="btn-adm btn-adm--edit">Volver a modo local</button>
-        <button type="submit" class="btn-adm btn-adm--primary">Entrar</button>
-      </div>
-    </form>
-  </dialog>
 
   <!-- MODAL ACTIVIDAD -->
   <dialog id="actEditorDialog" closedby="any" aria-labelledby="actEditorTitle">

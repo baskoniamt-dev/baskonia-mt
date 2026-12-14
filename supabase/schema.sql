@@ -542,6 +542,42 @@ create policy "Tesoreria manage member federations" on public.member_federations
   for all using (public.has_admin_role(array['admin_tesoreria']))
   with check (public.has_admin_role(array['admin_tesoreria']));
 
+-- Permisos SQL base para roles API de Supabase (complementados por RLS)
+grant usage on schema public to anon, authenticated;
+
+grant select on
+  public.activities,
+  public.materials,
+  public.wikiloc_routes,
+  public.site_settings,
+  public.gallery_albums,
+  public.gallery_photos,
+  public.season_tariffs
+to anon;
+
+grant insert on public.izena_emateak to anon;
+
+grant select, insert, update, delete on
+  public.admin_profiles,
+  public.activities,
+  public.izena_emateak,
+  public.materials,
+  public.wikiloc_routes,
+  public.site_settings,
+  public.gallery_albums,
+  public.gallery_photos,
+  public.members,
+  public.club_billing_settings,
+  public.season_tariffs,
+  public.sepa_remittances,
+  public.member_dues,
+  public.member_federations
+to authenticated;
+
+grant execute on function public.has_admin_role(text[]) to anon, authenticated;
+grant execute on all functions in schema public to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
 -- ============================================================================
 -- 9. DATOS SEMILLA INICIALES (IDEMPOTENTES)
 -- ============================================================================

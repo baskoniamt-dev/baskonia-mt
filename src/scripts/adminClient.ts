@@ -4,6 +4,7 @@ import {
   getSupabaseAuthState,
   getSupabaseConfig,
   hydrateStoreFromSupabase,
+  isSupabaseEnvConfigured,
   loadStore,
   resetStoreToDefaults,
   saveStore,
@@ -111,10 +112,23 @@ export function initAdminClient(): void {
   };
 
   /* ===== ROLE & SUPABASE AUTH GATE (FASE 0) ===== */
-  const authDialog = document.getElementById('authDialog') as HTMLDialogElement;
+  const authGate = document.getElementById('authGate')!;
+  const admMainWrap = document.getElementById('admMainWrap')!;
   const localRoleSel = document.getElementById('localRoleSel') as HTMLSelectElement;
   const localRoleWrap = document.getElementById('localRoleWrap')!;
   const authActionBtn = document.getElementById('authActionBtn') as HTMLButtonElement;
+  const authClearSupaBtn = document.getElementById('authClearSupaBtn') as HTMLButtonElement;
+  const authSubmitBtn = document.getElementById('authSubmitBtn') as HTMLButtonElement;
+  const authPassInput = document.getElementById('auth-pass') as HTMLInputElement;
+  const toggleAuthPassBtn = document.getElementById('toggleAuthPassBtn') as HTMLButtonElement;
+  const seasonWrap = seasonSel.closest('.adm-season-box') as HTMLElement | null;
+
+  toggleAuthPassBtn.onclick = () => {
+    const show = authPassInput.type === 'password';
+    authPassInput.type = show ? 'text' : 'password';
+    toggleAuthPassBtn.textContent = show ? 'Ocultar' : 'Mostrar';
+    toggleAuthPassBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+  };
 
   function applyRoleVisibility() {
     const isTesoreria = activeRole === 'admin_tesoreria';
@@ -143,13 +157,17 @@ export function initAdminClient(): void {
       activeRole = auth.role;
       resetModeCloud = auth.signedIn;
       resetBtn.textContent = auth.signedIn ? '🔄 Recargar nube' : 'Restablecer datos';
-      if (!auth.signedIn && !authDialog.open) {
+      resetBtn.style.display = auth.signedIn ? 'inline-flex' : 'none';
+      if (seasonWrap) seasonWrap.style.display = auth.signedIn ? 'inline-flex' : 'none';
+      authClearSupaBtn.style.display = !auth.signedIn && !isSupabaseEnvConfigured() ? 'inline-flex' : 'none';
+
+      if (!auth.signedIn) {
         lastHydratedSessionKey = '';
-        authDialog.showModal();
-      } else if (auth.signedIn && authDialog.open) {
-        authDialog.close();
-      }
-      if (auth.signedIn) {
+        authGate.hidden = false;
+        admMainWrap.hidden = true;
+      } else {
+        authGate.hidden = true;
+        admMainWrap.hidden = false;
         const sessionKey = `${cfg.url}|${auth.email || ''}|${auth.role}`;
         if (lastHydratedSessionKey !== sessionKey) {
           lastHydratedSessionKey = sessionKey;
@@ -165,12 +183,16 @@ export function initAdminClient(): void {
       lastHydratedSessionKey = '';
       resetModeCloud = false;
       resetBtn.textContent = 'Restablecer datos';
+      resetBtn.style.display = 'inline-flex';
+      if (seasonWrap) seasonWrap.style.display = 'inline-flex';
+      authClearSupaBtn.style.display = 'none';
+      authGate.hidden = true;
+      admMainWrap.hidden = false;
       localRoleWrap.style.display = 'inline-flex';
       authActionBtn.style.display = 'none';
       modeBadge.textContent = 'Almacenamiento Local';
       activeRole = getLocalRole();
       localRoleSel.value = activeRole;
-      if (authDialog.open) authDialog.close();
     }
     applyRoleVisibility();
   }
@@ -187,9 +209,8 @@ export function initAdminClient(): void {
     refreshAuthUi();
   };
 
-  document.getElementById('authClearSupaBtn')!.onclick = () => {
+  authClearSupaBtn.onclick = () => {
     setSupabaseConfig('', '');
-    authDialog.close();
     refreshAuthUi();
     showToast('Modo de almacenamiento local activado');
   };
@@ -197,16 +218,23 @@ export function initAdminClient(): void {
   document.getElementById('authForm')!.onsubmit = async (e) => {
     e.preventDefault();
     const email = (document.getElementById('auth-email') as HTMLInputElement).value.trim();
-    const pass = (document.getElementById('auth-pass') as HTMLInputElement).value;
+    const pass = authPassInput.value;
     const errBox = document.getElementById('authErr')!;
-    const res = await signInSupabase(email, pass);
-    if (!res.ok) {
-      errBox.style.display = 'block';
-      errBox.textContent = res.error || 'Credenciales incorrectas';
-      return;
-    }
     errBox.style.display = 'none';
-    refreshAuthUi();
+    authSubmitBtn.disabled = true;
+    authSubmitBtn.textContent = 'Entrando...';
+    try {
+      const res = await signInSupabase(email, pass);
+      if (!res.ok) {
+        errBox.style.display = 'block';
+        errBox.textContent = res.error || 'Credenciales incorrectas';
+        return;
+      }
+      refreshAuthUi();
+    } finally {
+      authSubmitBtn.disabled = false;
+      authSubmitBtn.textContent = 'Iniciar sesión';
+    }
   };
 
   /* ===== TABS NAVIGATION ===== */
