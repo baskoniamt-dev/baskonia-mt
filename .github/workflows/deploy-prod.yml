@@ -29,17 +29,18 @@ jobs:
       url: https://baskoniamt.com
     steps:
       - name: Validate required production secrets
+        shell: bash
         env:
           PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
           PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
-          IONOS_SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
-          IONOS_SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+          IONOS_SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST || vars.IONOS_SFTP_HOST }}
+          IONOS_SFTP_USER: ${{ secrets.IONOS_SFTP_USER || vars.IONOS_SFTP_USER }}
           IONOS_SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
-          IONOS_REMOTE_DIR: ${{ secrets.IONOS_REMOTE_DIR }}
+          IONOS_REMOTE_DIR: ${{ secrets.IONOS_REMOTE_DIR || vars.IONOS_REMOTE_DIR }}
         run: |
           MISSING=""
           for VAR in PUBLIC_SUPABASE_URL PUBLIC_SUPABASE_ANON_KEY IONOS_SFTP_HOST IONOS_SFTP_USER IONOS_SFTP_PASSWORD IONOS_REMOTE_DIR; do
-            eval VAL="\$$VAR"
+            VAL="${!VAR}"
             if [ -z "$VAL" ]; then
               MISSING="$MISSING $VAR"
             fi
@@ -74,12 +75,13 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y lftp
 
       - name: Mirror dist/ to IONOS via SFTP
+        shell: bash
         env:
-          IONOS_SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
-          IONOS_SFTP_PORT: ${{ secrets.IONOS_SFTP_PORT }}
-          IONOS_SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+          IONOS_SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST || vars.IONOS_SFTP_HOST }}
+          IONOS_SFTP_PORT: ${{ secrets.IONOS_SFTP_PORT || vars.IONOS_SFTP_PORT }}
+          IONOS_SFTP_USER: ${{ secrets.IONOS_SFTP_USER || vars.IONOS_SFTP_USER }}
           IONOS_SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
-          IONOS_REMOTE_DIR: ${{ secrets.IONOS_REMOTE_DIR }}
+          IONOS_REMOTE_DIR: ${{ secrets.IONOS_REMOTE_DIR || vars.IONOS_REMOTE_DIR }}
         run: |
           PORT="${IONOS_SFTP_PORT:-22}"
           export LFTP_PASSWORD="$IONOS_SFTP_PASSWORD"
