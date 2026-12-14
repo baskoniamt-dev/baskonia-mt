@@ -103,6 +103,10 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
       <span class="kicker">Ikastaroak</span><h2>Datozen<br>ikastaroak</h2>
       <p>Hurrengo ikastaroak eta izena emateko zabalik daudenak. Tokiak mugatuak dira; izena aldez aurretik eman behar da.</p>
     </div>
+    <div class="sec-switch reveal" data-cat-switch="ikastaroa">
+      <button type="button" class="sec-switch__btn on" data-mode="upcoming">Datozenak</button>
+      <button type="button" class="sec-switch__btn" data-mode="chronicles">Kronikak</button>
+    </div>
     <div class="grid-cards" id="ikastaroakGrid">
       <article class="card reveal">
         <div class="card__img" style="background-image:url('https://images.unsplash.com/photo-1522163182402-834f871fd851?w=700&q=80&auto=format&fit=crop')"></div>
@@ -133,6 +137,10 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
     <div class="head reveal"><span class="kicker">Irteerak</span><h2>Datozen<br>irteerak</h2>
       <p>Aurten geratzen diren irteerak. Talde giroan, segurtasunez eta natura zainduz. Izena emateko lekuak mugatuak dira.</p>
     </div>
+    <div class="sec-switch reveal" data-cat-switch="irteera">
+      <button type="button" class="sec-switch__btn on" data-mode="upcoming">Datozenak</button>
+      <button type="button" class="sec-switch__btn" data-mode="chronicles">Kronikak</button>
+    </div>
     <div class="routes" id="irteerakGrid">
       <article class="route reveal" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80&auto=format&fit=crop')">
         <div class="route__top"><span class="route__tag">Iraila 12–13</span><span class="lekuak" data-act="ir-bidarrai-2026" data-cap="35">40 plaza</span></div>
@@ -158,6 +166,10 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
   <div class="band__inner">
     <div class="head reveal"><span class="kicker">Jardunaldiak</span><h2>Mendi<br>jardunaldiak</h2>
       <p>Hitzaldiak, tailerrak eta jardunaldi bereziak.</p>
+    </div>
+    <div class="sec-switch reveal" data-cat-switch="jardunaldia">
+      <button type="button" class="sec-switch__btn on" data-mode="upcoming">Datozenak</button>
+      <button type="button" class="sec-switch__btn" data-mode="chronicles">Kronikak</button>
     </div>
     <div class="routes" id="jardunaldiakGrid">
       <article class="route reveal" style="background-image:url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=900&q=80&auto=format&fit=crop')">
@@ -208,17 +220,26 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
     <div class="head reveal"><span class="kicker">Egutegia eta ordutegiak</span><h2>Datozen<br>jarduerak</h2>
       <p>Aurten geratzen diren jarduerak, hurbilenetik urrunenera. Irteera bakoitzaren ordua eta jasotze-puntuak iragarki zehatzean adierazten dira beti.</p>
     </div>
-    <div class="cal-list reveal" id="egutegiaList">
-      <div class="cal-row" data-act="ir-bidarrai-2026"><div class="date">12–13<small>Iraila</small></div><div class="what">Iparraldeko ehun mendiak<span>Iparla – Behorlegi</span></div><div class="lvl ir">Irteera</div></div>
-      <div class="cal-row" data-act="ir-besaide-2026"><div class="date">20<small>Iraila</small></div><div class="what">Oroimenaren eguna Besaiden<span>Irteera</span></div><div class="lvl ir">Irteera</div></div>
-      <div class="cal-row" data-act="ir-bardenak-2026"><div class="date">3–4<small>Urria</small></div><div class="what">Bardeak / Las Bardenas<span>Irteera</span></div><div class="lvl ir">Irteera</div></div>
-      <div class="cal-row" data-act="ja-mendi-jardunaldiak-2026"><div class="date">3·10·17·24<small>Azaroa</small></div><div class="what">Mendi jardunaldiak<span>Jardunaldia</span></div><div class="lvl ja">Jardunaldia</div></div>
-      <div class="cal-row" data-act="ir-malmasin-2026"><div class="date">8<small>Azaroa</small></div><div class="what">Irteera historikoa Malmasin inguruan<span>Irteera</span></div><div class="lvl ir">Irteera</div></div>
-      <div class="cal-row" data-act="ir-castrovalnera-2026"><div class="date">13<small>Abendua</small></div><div class="what">Castrovalnera (1.718 m)<span>Irteera</span></div><div class="lvl ir">Irteera</div></div>
-      <div class="cal-row" data-act="ir-bazkaria-2026"><div class="date">20<small>Abendua</small></div><div class="what">Adiskidetasunaren bazkaria<span>Ekitaldia</span></div><div class="lvl ir">Irteera</div></div>
-      <div class="cal-row" data-act="ir-agur-2026"><div class="date">31<small>Abendua</small></div><div class="what">Agur urteari Gorbeian<span>Irteera</span></div><div class="lvl ir">Irteera</div></div>
+    <div class="cal-controls reveal" data-i18n-skip="true">
+      <div class="cal-tabs" id="calViewTabs" role="group" aria-label="Calendario">
+        <button type="button" class="cal-tab on" data-calview="upcoming">Datozenak</button>
+        <button type="button" class="cal-tab" data-calview="month">Hileko egutegia</button>
+        <button type="button" class="cal-tab" data-calview="year">Urteko egutegia</button>
+      </div>
+      <div class="cal-cat-filters" id="calCatFilters">
+        <button type="button" class="cal-chip on" data-calcat="all">Guztiak</button>
+        <button type="button" class="cal-chip" data-calcat="irteera">Irteerak</button>
+        <button type="button" class="cal-chip" data-calcat="ikastaroa">Ikastaroak</button>
+        <button type="button" class="cal-chip" data-calcat="jardunaldia">Jardunaldiak</button>
+        <button type="button" class="cal-chip" data-calcat="ekitaldia">Ekitaldiak</button>
+      </div>
     </div>
-    <button class="btn btn--ghost-y" id="egutegiaBtn" aria-haspopup="dialog">Egutegi osoa ikusi (2026)</button>
+    <div class="cal-list reveal" id="egutegiaList"></div>
+    <div class="cal-month-wrap reveal" id="egutegiaMonthView" style="display:none" data-i18n-skip="true"></div>
+    <div class="cal-year-wrap reveal" id="egutegiaYearView" style="display:none" data-i18n-skip="true"></div>
+    <div class="cal-foot-actions">
+      <button class="btn btn--ghost-y" id="egutegiaBtn" aria-haspopup="dialog">Egutegi ofiziala deskargatu</button>
+    </div>
   </div>
 </section>
 
@@ -347,41 +368,10 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
 
 <section class="band band--cream-2" id="galeria">
   <div class="band__inner">
-    <div class="head reveal"><span class="kicker">Argazki-galeria</span><h2>Mendiko<br>uneak</h2><p>Gure mendi-irteeren, ikastaroen eta elkarte-bizitzaren une onenak.</p></div>
-<div class="gyears reveal">
-      <button class="gyear-tab on" data-year="2026">2026</button>
-      <button class="gyear-tab" data-year="2025">2025</button>
-      <!-- URTE BERRIA GEHITZEKO: kopiatu goiko botoi bat data-year berriarekin eta beheko .gyear-panel oso bat data-year berdinarekin. -->
-    </div>
-    <div class="gyear-panel on" data-year="2026">
-      <div class="carousel gallery-car reveal" id="gal2026">
-        <div class="carousel__track">
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-01.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-02.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-03.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-04.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-05.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-06.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-07.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-08.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-09.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-10.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-11.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-12.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-13.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-14.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-15.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-16.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-17.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-18.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-19.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-20.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-21.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-22.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-23.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-24.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-25.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-26.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-27.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-28.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-29.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-30.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-31.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-32.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-33.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2026/foto-34.jpg`} alt="Baskonia Mendi Taldea 2026" loading="lazy"></figure></div></div>
-        </div>
-        <button class="carousel__nav prev" type="button" aria-label="Aurrekoa">‹</button>
-        <button class="carousel__nav next" type="button" aria-label="Hurrengoa">›</button>
-        <div class="carousel__dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      </div>
-    </div>
-    <div class="gyear-panel" data-year="2025">
-      <div class="carousel gallery-car reveal" id="gal2025">
-        <div class="carousel__track">
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2025/foto-01.jpg`} alt="Baskonia Mendi Taldea 2025" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2025/foto-02.jpg`} alt="Baskonia Mendi Taldea 2025" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2025/foto-03.jpg`} alt="Baskonia Mendi Taldea 2025" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2025/foto-04.jpg`} alt="Baskonia Mendi Taldea 2025" loading="lazy"></figure></div></div>
-          <div class="carousel__slide"><div class="gcar-grid"><figure class="gphoto"><img src={`${base}img/galeria/2025/foto-05.jpg`} alt="Baskonia Mendi Taldea 2025" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2025/foto-06.jpg`} alt="Baskonia Mendi Taldea 2025" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2025/foto-07.jpg`} alt="Baskonia Mendi Taldea 2025" loading="lazy"></figure><figure class="gphoto"><img src={`${base}img/galeria/2025/foto-08.jpg`} alt="Baskonia Mendi Taldea 2025" loading="lazy"></figure></div></div>
-        </div>
-        <button class="carousel__nav prev" type="button" aria-label="Aurrekoa">‹</button>
-        <button class="carousel__nav next" type="button" aria-label="Hurrengoa">›</button>
-        <div class="carousel__dots"><span class="on"></span><span></span></div>
-      </div>
-    </div>
+    <div class="head reveal"><span class="kicker">Argazki-galeria</span><h2>Mendiko<br>uneak</h2><p>Gure mendi-irteeren, ikastaroen eta elkarte-bizitzaren une onenak, albumka eta urteka antolatuta.</p></div>
+    <div class="gyears reveal" id="galleryYearTabs" data-i18n-skip="true"></div>
+    <div class="gal-albums-grid reveal" id="galleryAlbumsGrid" data-i18n-skip="true"></div>
+    <div class="gal-viewer" id="galleryAlbumViewer" style="display:none" data-i18n-skip="true"></div>
   </div>
 </section>
 

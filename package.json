@@ -12,6 +12,10 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
-    "astro": "^5.4.0"
+    "astro": "^5.4.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "jszip": "^3.10.2",
+    "xlsx": "^0.18.5"
   }
 }

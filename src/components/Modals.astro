@@ -2,7 +2,13 @@
 const rawBase = import.meta.env.BASE_URL || '/';
 const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
 ---
-<div class="lightbox" id="lightbox"><button class="lightbox__close" id="lbClose" aria-label="Itxi">&times;</button><img src="" alt="" id="lbImg"></div>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox__close" id="lbClose" aria-label="Itxi">&times;</button>
+  <button class="lightbox__nav prev" id="lbPrev" type="button" aria-label="Aurrekoa" style="display:none">&#8249;</button>
+  <img src="" alt="" id="lbImg">
+  <button class="lightbox__nav next" id="lbNext" type="button" aria-label="Hurrengoa" style="display:none">&#8250;</button>
+  <div class="lightbox__meta" id="lbMeta" style="display:none"></div>
+</div>
 
 <div class="modal" id="history" role="dialog" aria-modal="true" aria-labelledby="histTitle">
   <div class="modal__box modal__box--history">
@@ -355,18 +361,24 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
   <div class="modal__box">
     <button class="modal__close" data-close aria-label="Itxi">&times;</button>
     <div id="calcForm">
-      <h3>Federazio-simulagailua</h3>
-      <p class="sub">Aukeratu zure lizentzia eta ikusi zer estaltzen duen.</p>
-      <div class="calc-sec">1 · Lizentzia mota</div>
+      <h3>Federazio-simulagailua <span id="calcSeasonTag" class="dt-tag" style="vertical-align:middle">2027</span></h3>
+      <p class="sub">Aukeratu zure lizentzia eta ikusi klubeko kuota eta estalduraren aurrekontua.</p>
+      <div class="calc-sec">1 · Klubeko egoera</div>
+      <div id="calcClubStatus"></div>
+      <div class="calc-sec">2 · Lizentzia mota</div>
       <div id="calcMod"></div>
-      <div class="calc-sec">2 · Estaldura-eremua</div>
+      <div id="calcBeneficiaryWrap" style="display:none"></div>
+      <div class="calc-sec">3 · Estaldura-eremua</div>
       <div id="calcScope"></div>
-      <div class="calc-sec">3 · Gehigarriak (aukerakoak)</div>
+      <div class="calc-sec">4 · Gehigarriak (aukerakoak)</div>
+      <div id="calcFedmeWrap"></div>
       <div id="calcAddons"></div>
-      <div class="calc-sec">4 · Zure datuak</div>
+      <div class="calc-sec">5 · Zure datuak</div>
       <input id="c-izena" class="calc-in" type="text" placeholder="Izena eta abizenak *" required style="margin-bottom:.5rem">
       <input id="c-nan" class="calc-in" type="text" placeholder="NAN / NIF" style="margin-bottom:.5rem">
-      <input id="c-bazkide" class="calc-in" type="text" placeholder="Bazkide zenbakia (aukerakoa)">
+      <input id="c-bazkide" class="calc-in" type="text" placeholder="Bazkide zenbakia (aukerakoa)" style="margin-bottom:.5rem">
+      <label class="opt" style="margin-bottom:.75rem;cursor:pointer"><span class="t"><span><input type="checkbox" id="c-kirolak"> Abono Basauri Kirolak</span></span></label>
+      <div id="calcBreakdown" class="calc-breakdown" data-i18n-skip="true"></div>
       <div class="total-bar"><span>Guztira (gutxi gorabehera)</span><b id="calcTotal">0,00 €</b></div>
       <button class="btn btn--primary" id="calcPdf">Dokumentua sortu (PDF)</button>
       <div class="note calc-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>Federatzea klubaren egoitzan soilik egin daiteke.</b> Gomendagarria da sortutako PDF dokumentua zurekin eramatea, izapidea azkarragoa izan dadin.</span></div>

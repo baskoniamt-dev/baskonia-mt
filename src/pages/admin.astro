@@ -1,4 +1,5 @@
 ---
+import '../styles/admin.css';
 const rawBase = import.meta.env.BASE_URL || '/';
 const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
 ---
@@ -12,659 +13,6 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style is:global>
-    :root {
-      --cream: #F5F1EA;
-      --cream-2: #EDE7DB;
-      --cream-3: #F7F1DE;
-      --yellow: #F7C40C;
-      --yellow-2: #E0AD00;
-      --black: #171513;
-      --black-2: #241F19;
-      --ink: #14181C;
-      --line: #D8CFBF;
-      --muted: #6E6555;
-      --ok: #3E8E5A;
-      --full: #C0492B;
-      --display: 'Anton', Impact, sans-serif;
-      --serif: 'Fraunces', Georgia, serif;
-      --body: 'Manrope', system-ui, sans-serif;
-      --r: 14px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--body);
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 4rem;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; font-size: 1rem; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 3px solid var(--yellow);
-      outline-offset: 2px;
-    }
-    input:invalid:user-invalid, textarea:invalid:user-invalid {
-      border-color: var(--full);
-      box-shadow: 0 0 0 3px rgba(192, 73, 43, 0.18);
-    }
-
-    /* Native Dialog rules per modern-web-guidance */
-    dialog:modal {
-      overscroll-behavior: contain;
-    }
-    dialog::backdrop {
-      overflow: hidden;
-      overscroll-behavior: contain;
-      background: rgba(15, 14, 12, 0.68);
-      backdrop-filter: blur(4px);
-    }
-    dialog[open] {
-      display: block;
-      margin: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      background: var(--cream);
-      color: var(--ink);
-      max-width: 760px;
-      width: min(94vw, 760px);
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 1.8rem;
-      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
-    }
-
-    /* Top Header */
-    .adm-header {
-      background: var(--black);
-      color: #fff;
-      padding: 1rem clamp(16px, 4vw, 48px);
-      border-bottom: 3px solid var(--yellow);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .adm-header__inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .adm-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-    .adm-brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: #fff;
-      padding: 4px;
-      object-fit: contain;
-    }
-    .adm-brand h1 {
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: 1.35rem;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      line-height: 1.05;
-    }
-    .adm-brand span {
-      display: block;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 0.8rem;
-      color: var(--yellow);
-    }
-    .adm-header__actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-    .conn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(62, 142, 90, 0.2);
-      color: #8ce5ab;
-      border: 1px solid rgba(62, 142, 90, 0.45);
-    }
-    .conn-pill::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4cd97b;
-    }
-
-    .adm-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 1.8rem clamp(16px, 4vw, 48px);
-    }
-
-    /* Demo Explainer Banner */
-    .adm-banner {
-      background: var(--cream-3);
-      border: 1px solid rgba(247, 196, 12, 0.6);
-      border-left: 5px solid var(--yellow);
-      border-radius: var(--r);
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .adm-banner p {
-      font-size: 0.9rem;
-      color: var(--ink);
-      max-width: 82ch;
-    }
-    .adm-banner b {
-      font-weight: 800;
-    }
-
-    /* KPIs */
-    .adm-kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.8rem;
-    }
-    .adm-kpi {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--yellow);
-      border-radius: var(--r);
-      padding: 1.1rem 1.3rem;
-    }
-    .adm-kpi__val {
-      font-family: var(--display);
-      font-size: 2.2rem;
-      line-height: 1;
-      color: var(--ink);
-    }
-    .adm-kpi__lbl {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-top: 0.35rem;
-    }
-
-    /* Tabs */
-    .adm-tabs {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      border-bottom: 2px solid var(--line);
-      padding-bottom: 0.8rem;
-      margin-bottom: 1.6rem;
-    }
-    .adm-tab {
-      font-family: var(--display);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      font-size: 1rem;
-      padding: 0.65rem 1.25rem;
-      border-radius: 999px;
-      border: 2px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
-    }
-    .adm-tab:hover {
-      border-color: var(--black);
-    }
-    .adm-tab.on {
-      background: var(--black);
-      color: #fff;
-      border-color: var(--black);
-    }
-    .adm-tab__count {
-      font-family: var(--body);
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: var(--yellow);
-      color: var(--black);
-      padding: 0.1rem 0.5rem;
-      border-radius: 999px;
-    }
-
-    .adm-panel { display: none; }
-    .adm-panel.on { display: block; }
-
-    /* Buttons */
-    .btn-adm {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 0.6rem 1.1rem;
-      border-radius: 999px;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      transition: transform 0.15s, background 0.2s;
-      min-height: 40px;
-    }
-    .btn-adm--primary { background: var(--yellow); color: var(--ink); }
-    .btn-adm--primary:hover { background: var(--yellow-2); }
-    .btn-adm--dark { background: var(--black); color: #fff; }
-    .btn-adm--dark:hover { background: var(--black-2); }
-    .btn-adm--ghost { background: transparent; border-color: rgba(255,255,255,0.35); color: #fff; }
-    .btn-adm--ghost:hover { border-color: var(--yellow); color: var(--yellow); }
-    .btn-adm--edit { background: var(--cream-2); border-color: var(--line); color: var(--ink); }
-    .btn-adm--edit:hover { border-color: var(--black); background: var(--yellow); }
-    .btn-adm--del { background: rgba(192, 73, 43, 0.1); border-color: rgba(192, 73, 43, 0.3); color: var(--full); }
-    .btn-adm--del:hover { background: var(--full); color: #fff; }
-
-    /* Toolbar */
-    .adm-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.2rem;
-    }
-    .adm-filters {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-    .adm-filter-btn {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #fff;
-      cursor: pointer;
-    }
-    .adm-filter-btn.on {
-      background: var(--yellow);
-      border-color: var(--yellow-2);
-      color: var(--black);
-    }
-
-    /* Activity Cards in Admin */
-    .adm-act-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .adm-act-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.25);
-    }
-    .adm-act-thumb {
-      background: var(--black) center/cover no-repeat;
-      position: relative;
-      min-height: 150px;
-    }
-    .adm-cat-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--black);
-      color: var(--yellow);
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-    }
-    .adm-act-main {
-      padding: 1.15rem 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .adm-act-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .adm-date-tag {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    .adm-act-top h3 {
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: 1.45rem;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-    }
-    .adm-act-top h3 small {
-      font-family: var(--body);
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: none;
-    }
-    .adm-act-btns {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-    .adm-act-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .adm-controls-row {
-      display: grid;
-      grid-template-columns: minmax(210px, 1fr) minmax(240px, 1.2fr) auto;
-      gap: 1rem;
-      align-items: center;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--line);
-      margin-top: auto;
-    }
-    .adm-ctrl-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .adm-ctrl-label {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    .adm-ctrl-label b { color: var(--ink); }
-    .adm-select {
-      padding: 0.5rem 0.75rem;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--cream);
-      font-weight: 700;
-      font-size: 0.86rem;
-      min-height: 42px;
-    }
-    .adm-seat-stepper {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .adm-seat-stepper button {
-      background: var(--cream-2);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 0.35rem 0.65rem;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 36px;
-    }
-    .adm-seat-stepper button:hover {
-      background: var(--yellow);
-      border-color: var(--yellow-2);
-    }
-    .adm-progress {
-      flex: 1;
-      height: 10px;
-      background: var(--cream-2);
-      border-radius: 999px;
-      overflow: hidden;
-      min-width: 60px;
-    }
-    .adm-progress span {
-      display: block;
-      height: 100%;
-      background: var(--ok);
-      transition: width 0.25s;
-    }
-    .adm-progress span.warn { background: var(--yellow-2); }
-    .adm-progress span.full { background: var(--full); }
-
-    .adm-ctrl-checks {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .adm-chk {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      accent-color: var(--black);
-    }
-    .adm-chk input {
-      width: 17px;
-      height: 17px;
-    }
-
-    @media (max-width: 920px) {
-      .adm-act-card { grid-template-columns: 1fr; }
-      .adm-act-thumb { min-height: 120px; }
-      .adm-controls-row { grid-template-columns: 1fr; }
-    }
-
-    /* Table for Registrations */
-    .adm-table-wrap {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      overflow-x: auto;
-    }
-    .adm-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    .adm-table th, .adm-table td {
-      padding: 0.85rem 1rem;
-      text-align: left;
-      border-bottom: 1px solid var(--line);
-    }
-    .adm-table th {
-      background: var(--black);
-      color: #fff;
-      font-family: var(--display);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-size: 0.85rem;
-    }
-    .adm-badge {
-      display: inline-block;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: var(--cream-2);
-    }
-    .adm-badge.ok {
-      background: rgba(62, 142, 90, 0.16);
-      color: var(--ok);
-    }
-
-    /* Material & Shop Grid */
-    .adm-mat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.2rem;
-      margin-bottom: 2rem;
-    }
-    .adm-mat-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      overflow: hidden;
-    }
-    .adm-mat-card img {
-      width: 100%;
-      aspect-ratio: 16/9;
-      object-fit: cover;
-    }
-    .adm-mat-body {
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .adm-mat-body h3 {
-      font-family: var(--display);
-      font-weight: 400;
-      text-transform: uppercase;
-      font-size: 1.3rem;
-    }
-    .adm-mat-body h3 small {
-      font-family: var(--body);
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-transform: none;
-    }
-    .adm-mat-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.86rem;
-    }
-    .adm-in-sm {
-      width: 84px;
-      padding: 0.4rem 0.6rem;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    /* Forms & Fieldsets */
-    .adm-card-box {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    fieldset {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.1rem 1.2rem;
-      margin-bottom: 1.1rem;
-    }
-    legend {
-      font-family: var(--display);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: 0.95rem;
-      padding: 0 0.5rem;
-      color: var(--ink);
-    }
-    .f-grid2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem;
-    }
-    .f-grid3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 0.9rem;
-    }
-    @media (max-width: 640px) {
-      .f-grid2, .f-grid3 { grid-template-columns: 1fr; }
-    }
-    .f-group {
-      margin-block-end: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
-    }
-    .f-group label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--ink);
-    }
-    .f-group input, .f-group select, .f-group textarea {
-      padding: 0.65rem 0.8rem;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: #fff;
-      font-size: 1rem;
-      min-height: 44px;
-    }
-
-    .adm-wl-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-    .adm-wl-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* Toast */
-    .adm-toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 120;
-      background: var(--black);
-      color: #fff;
-      border-left: 4px solid var(--yellow);
-      padding: 0.85rem 1.25rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 18px 40px -15px rgba(0,0,0,0.7);
-      transform: translateY(120%);
-      opacity: 0;
-      transition: transform 0.25s, opacity 0.25s;
-    }
-    .adm-toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  </style>
 </head>
 <body>
   <header class="adm-header">
@@ -677,73 +25,103 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
         </div>
       </div>
       <div class="adm-header__actions">
+        <label class="adm-season-box">
+          <span>Temporada</span>
+          <select id="globalSeasonSel" aria-label="Temporada activa"></select>
+        </label>
+        <label class="adm-season-box" id="localRoleWrap" title="Perfil de permisos en modo local">
+          <span>Perfil</span>
+          <select id="localRoleSel" aria-label="Perfil de administración">
+            <option value="admin_tesoreria">Admin · Tesorería</option>
+            <option value="editor_web">Editor Web</option>
+          </select>
+        </label>
         <span class="conn-pill" id="connBadge">Almacenamiento Local</span>
+        <button type="button" id="authActionBtn" class="btn-adm btn-adm--ghost" style="display:none">Cerrar sesión</button>
         <a href={base} target="_blank" class="btn-adm btn-adm--primary">Webgunea ikusi ↗</a>
         <button type="button" id="resetDemoBtn" class="btn-adm btn-adm--ghost">Restablecer datos</button>
       </div>
     </div>
   </header>
 
-  <main class="adm-wrap">
+  <main class="adm-wrap" id="admMainWrap">
     <section class="adm-kpis" aria-label="Resumen del club">
       <div class="adm-kpi">
-        <div class="adm-kpi__val" id="kpiActs">10</div>
-        <div class="adm-kpi__lbl">Actividades en calendario</div>
+        <div class="adm-kpi__val" id="kpiActs">0</div>
+        <div class="adm-kpi__lbl">Actividades publicadas / calendario</div>
       </div>
       <div class="adm-kpi">
         <div class="adm-kpi__val" id="kpiSeats">0</div>
-        <div class="adm-kpi__lbl">Plazas disponibles (abiertas)</div>
+        <div class="adm-kpi__lbl">Plazas libres (abiertas)</div>
+      </div>
+      <div class="adm-kpi" data-tesoreria-only>
+        <div class="adm-kpi__val" id="kpiActiveMembers">0</div>
+        <div class="adm-kpi__lbl">Socios activos</div>
+      </div>
+      <div class="adm-kpi" data-tesoreria-only>
+        <div class="adm-kpi__val" id="kpiDuesPaid">0%</div>
+        <div class="adm-kpi__lbl" id="kpiDuesLbl">Cuotas pagadas</div>
       </div>
       <div class="adm-kpi">
-        <div class="adm-kpi__val" id="kpiRegs">3</div>
-        <div class="adm-kpi__lbl">Inscripciones recibidas</div>
-      </div>
-      <div class="adm-kpi">
-        <div class="adm-kpi__val" id="kpiMat">25</div>
-        <div class="adm-kpi__lbl">Unidades de material en stock</div>
+        <div class="adm-kpi__val" id="kpiAlbums">0</div>
+        <div class="adm-kpi__lbl">Álbumes en galería</div>
       </div>
     </section>
 
     <div class="adm-tabs" role="tablist" aria-label="Secciones del Backoffice">
       <button type="button" class="adm-tab on" role="tab" aria-selected="true" data-tab="activities">
-        1 · Jarduerak eta Plazak (Salidas y Cursos)
+        1 · Actividades y Crónicas
       </button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="registrations">
-        2 · Izen-emateak (Inscripciones) <span class="adm-tab__count" id="tabRegCount">3</span>
+        2 · Inscripciones <span class="adm-tab__count" id="tabRegCount">0</span>
+      </button>
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="gallery">
+        3 · Galería (Google Photos)
+      </button>
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="members" data-tesoreria-only>
+        4 · Socios <span class="adm-tab__count" id="tabMembersCount">0</span>
+      </button>
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="dues" data-tesoreria-only>
+        5 · Cuotas y Remesas SEPA
+      </button>
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="federation" data-tesoreria-only>
+        6 · Federación <span class="adm-tab__count" id="tabFedCount">0</span>
       </button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="materials">
-        3 · Materiala, Denda eta Bulegoa
+        7 · Material, Tienda y Carteles
       </button>
-      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="wikiloc">
-        4 · Wikiloc &amp; Supabase Cloud
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="settings">
+        8 · Tarifas, Importar y Config
       </button>
     </div>
 
-    <!-- PANEL 1: ACTIVITIES -->
+    <!-- PANEL 1: ACTIVIDADES Y CRÓNICAS -->
     <section class="adm-panel on" data-panel="activities">
       <div class="adm-toolbar">
         <div class="adm-filters">
           <button type="button" class="adm-filter-btn js-cat-filter on" data-cat="all">Todas</button>
-          <button type="button" class="adm-filter-btn js-cat-filter" data-cat="irteera">Irteerak (Salidas)</button>
-          <button type="button" class="adm-filter-btn js-cat-filter" data-cat="ikastaroa">Ikastaroak (Cursos)</button>
+          <button type="button" class="adm-filter-btn js-cat-filter" data-cat="irteera">Irteerak</button>
+          <button type="button" class="adm-filter-btn js-cat-filter" data-cat="ikastaroa">Ikastaroak</button>
           <button type="button" class="adm-filter-btn js-cat-filter" data-cat="jardunaldia">Jardunaldiak</button>
           <button type="button" class="adm-filter-btn js-cat-filter" data-cat="ekitaldia">Ekitaldiak</button>
+          <button type="button" class="adm-filter-btn js-cat-filter" data-cat="hidden">Ocultas (borradores)</button>
+          <button type="button" class="adm-filter-btn js-cat-filter" data-cat="chronicles">Con Crónica</button>
         </div>
-        <button type="button" id="newActBtn" class="btn-adm btn-adm--primary">+ Crear Nueva Salida / Curso</button>
+        <button type="button" id="newActBtn" class="btn-adm btn-adm--primary">+ Nueva Salida / Curso</button>
       </div>
       <div class="adm-act-list" id="admActList"></div>
     </section>
 
-    <!-- PANEL 2: REGISTRATIONS -->
+    <!-- PANEL 2: INSCRIPCIONES -->
     <section class="adm-panel" data-panel="registrations">
       <div class="adm-toolbar">
         <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap">
-          <label for="regActFilter" style="font-weight:800;font-size:.82rem;text-transform:uppercase">Filtrar por actividad:</label>
+          <label for="regActFilter" style="font-weight:800;font-size:.82rem;text-transform:uppercase">Actividad:</label>
           <select id="regActFilter" name="activity_filter" class="adm-select"></select>
         </div>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap">
           <button type="button" id="simRegBtn" class="btn-adm btn-adm--edit">+ Alta rápida en oficina</button>
-          <button type="button" id="exportCsvBtn" class="btn-adm btn-adm--primary">📥 Exportar a Excel / CSV</button>
+          <button type="button" id="exportCsvBtn" class="btn-adm btn-adm--primary">Exportar Excel / CSV</button>
         </div>
       </div>
 
@@ -752,12 +130,12 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
           <thead>
             <tr>
               <th>Izen-abizenak / NAN</th>
-              <th>Jarduera (Actividad)</th>
-              <th>Bazkidea?</th>
-              <th>Harremana (Contacto)</th>
-              <th>Oharrak (Notas)</th>
-              <th>Data</th>
-              <th>Ekintza</th>
+              <th>Actividad</th>
+              <th>Socio</th>
+              <th>Contacto</th>
+              <th>Notas</th>
+              <th>Fecha</th>
+              <th>Acción</th>
             </tr>
           </thead>
           <tbody id="regTableBody"></tbody>
@@ -765,15 +143,27 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
       </div>
     </section>
 
-    <!-- PANEL 3: MATERIALS & SHOP -->
+    <!-- PANEL 3: GALERÍA (GOOGLE PHOTOS + LOCAL) -->
+    <section class="adm-panel" data-panel="gallery" id="admGalleryRoot"></section>
+
+    <!-- PANEL 4: SOCIOS -->
+    <section class="adm-panel" data-panel="members" id="admMembersRoot"></section>
+
+    <!-- PANEL 5: CUOTAS Y REMESAS SEPA -->
+    <section class="adm-panel" data-panel="dues" id="admDuesRoot"></section>
+
+    <!-- PANEL 6: FEDERACIÓN -->
+    <section class="adm-panel" data-panel="federation" id="admFederationRoot"></section>
+
+    <!-- PANEL 7: MATERIAL, TIENDA Y CARTELES -->
     <section class="adm-panel" data-panel="materials">
-      <h2 style="font-family:var(--display);text-transform:uppercase;font-size:1.7rem;margin-bottom:.9rem">Neguko Materiala (Stock y Precios de Alquiler)</h2>
+      <h2 style="font-family:var(--display);text-transform:uppercase;font-size:1.6rem;margin-bottom:.9rem">Neguko Materiala (Stock y Precios)</h2>
       <div class="adm-mat-grid" id="admMatGrid"></div>
 
       <div class="adm-card-box">
         <form id="shopSettingsForm" action={`${base}admin`} method="POST">
           <fieldset>
-            <legend>Horario de Oficina (Banner Principal) y Tienda Oficial (BMT Kamiseta)</legend>
+            <legend>Horario de Oficina, Tienda Oficial y Carteles del Calendario Anual</legend>
             <div class="f-grid2">
               <div class="f-group">
                 <label for="set-office-eu">Horario de oficina (Euskera)</label>
@@ -790,7 +180,7 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
                 <input id="set-shirt-price" name="shirt_price_eur" type="number" min="1" required>
               </div>
               <div class="f-group">
-                <label for="set-shirt-sizes">Tallas disponibles (separadas por coma)</label>
+                <label for="set-shirt-sizes">Tallas (separadas por coma)</label>
                 <input id="set-shirt-sizes" name="shirt_sizes" type="text" required>
               </div>
               <div class="f-group">
@@ -801,15 +191,21 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
                 </div>
               </div>
             </div>
-            <button type="submit" class="btn-adm btn-adm--primary">Guardar horario y tienda</button>
+            <div class="f-group">
+              <label for="set-posters">Carteles / láminas del calendario oficial (1 por línea: Título | URL o /img/...)</label>
+              <textarea id="set-posters" name="calendar_posters" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn-adm btn-adm--primary">Guardar configuración de web</button>
           </fieldset>
         </form>
       </div>
     </section>
 
-    <!-- PANEL 4: WIKILOC & SUPABASE -->
-    <section class="adm-panel" data-panel="wikiloc">
-      <div class="f-grid2">
+    <!-- PANEL 8: TARIFAS, IMPORTAR, WIKILOC Y CONFIG -->
+    <section class="adm-panel" data-panel="settings">
+      <div id="admTariffsAndImportRoot" data-tesoreria-only></div>
+
+      <div class="adm-two" style="margin-top:1rem">
         <div class="adm-card-box">
           <form id="newWikiForm" action={`${base}admin`} method="POST">
             <fieldset>
@@ -824,7 +220,7 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
                   <input id="wl-title-es" name="title_es" type="text">
                 </div>
               </div>
-              <div class="f-grid2">
+              <div class="f-grid3">
                 <div class="f-group">
                   <label for="wl-diff">Dificultad</label>
                   <select id="wl-diff" name="difficulty">
@@ -837,15 +233,12 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
                   <label for="wl-km">Distancia (km)</label>
                   <input id="wl-km" name="km" type="text">
                 </div>
-              </div>
-              <div class="f-grid2">
                 <div class="f-group">
-                  <label for="wl-up">Desnivel positivo (+m)</label>
-                  <input id="wl-up" name="up_m" type="text">
-                </div>
-                <div class="f-group">
-                  <label for="wl-down">Desnivel negativo (-m)</label>
-                  <input id="wl-down" name="down_m" type="text">
+                  <label for="wl-up">Desnivel (+m / -m)</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:.35rem">
+                    <input id="wl-up" name="up_m" type="text" placeholder="+m">
+                    <input id="wl-down" name="down_m" type="text" placeholder="-m">
+                  </div>
                 </div>
               </div>
               <div class="f-group">
@@ -855,27 +248,26 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
               <button type="submit" class="btn-adm btn-adm--primary">+ Publicar ruta de Wikiloc</button>
             </fieldset>
           </form>
-
-          <h3 style="font-family:var(--display);text-transform:uppercase;margin:1rem 0 .5rem">Rutas publicadas actualmente</h3>
+          <h3 style="font-size:1.15rem">Rutas publicadas</h3>
           <div id="admWikiList"></div>
         </div>
 
         <div class="adm-card-box">
           <form id="supaConfigForm" action={`${base}admin`} method="POST">
             <fieldset>
-              <legend>Conexión con Supabase</legend>
-              <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem">
-                Configuración de acceso al proyecto de Supabase (<code>supabase/schema.sql</code>). También puede definirse mediante variables de entorno (<code>.env</code>).
+              <legend>Conexión con Supabase (Producción UE)</legend>
+              <p class="f-hint" style="margin-bottom:.85rem">
+                Conecta tu proyecto Supabase con el esquema <code>supabase/schema.sql</code> (Auth + RLS estricta + PostgreSQL). Sin credenciales funciona en almacenamiento local del navegador.
               </p>
               <div class="f-group">
-                <label for="supa-url">SUPABASE_URL</label>
+                <label for="supa-url">PUBLIC_SUPABASE_URL</label>
                 <input id="supa-url" name="supabase_url" type="url" autocorrect="off" autocapitalize="off" spellcheck="false">
               </div>
               <div class="f-group">
-                <label for="supa-key">SUPABASE_ANON_KEY</label>
+                <label for="supa-key">PUBLIC_SUPABASE_ANON_KEY</label>
                 <input id="supa-key" name="supabase_anon_key" type="text" autocorrect="off" autocapitalize="off" spellcheck="false">
               </div>
-              <button type="submit" class="btn-adm btn-adm--dark">Guardar configuración de Supabase</button>
+              <button type="submit" class="btn-adm btn-adm--dark">Guardar conexión Supabase</button>
             </fieldset>
           </form>
         </div>
@@ -883,33 +275,55 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
     </section>
   </main>
 
-  <!-- NATIVE MODAL DIALOG FOR EDITING / CREATING ACTIVITY -->
+  <!-- LOGIN SUPABASE DIALOG (FASE 0) -->
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <h2 id="authTitle" style="font-family:var(--display);text-transform:uppercase;font-size:1.65rem;margin-bottom:.4rem">Acceso Backoffice · BMT</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem">Inicia sesión con tu cuenta autorizada de la Junta Directiva en Supabase Auth.</p>
+    <form id="authForm">
+      <div class="f-group">
+        <label for="auth-email">Correo electrónico</label>
+        <input id="auth-email" type="email" required autocomplete="email">
+      </div>
+      <div class="f-group">
+        <label for="auth-pass">Contraseña</label>
+        <input id="auth-pass" type="password" required autocomplete="current-password">
+      </div>
+      <div id="authErr" class="adm-notice bad" style="display:none"></div>
+      <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem">
+        <button type="button" id="authClearSupaBtn" class="btn-adm btn-adm--edit">Volver a modo local</button>
+        <button type="submit" class="btn-adm btn-adm--primary">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL ACTIVIDAD -->
   <dialog id="actEditorDialog" closedby="any" aria-labelledby="actEditorTitle">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:.8rem">
-      <h2 id="actEditorTitle" style="font-family:var(--display);text-transform:uppercase;font-size:1.75rem">Editar actividad</h2>
+      <h2 id="actEditorTitle" style="font-family:var(--display);text-transform:uppercase;font-size:1.65rem">Editar actividad</h2>
       <button type="button" id="closeActDialogBtn" class="btn-adm btn-adm--edit" aria-label="Cerrar ventana">Cerrar &times;</button>
     </div>
 
     <form id="actEditorForm" action={`${base}admin`} method="POST">
       <fieldset>
-        <legend>1 · Tipo, Estado y Títulos Bilingües (EUS / CAST)</legend>
+        <legend>1 · Tipo, Estado de Visibilidad y Títulos (EUS / CAST)</legend>
         <div class="f-grid2">
           <div class="f-group">
             <label for="ed-category">Categoría</label>
             <select id="ed-category" name="category">
-              <option value="irteera">Irteera (Salida de montaña)</option>
-              <option value="ikastaroa">Ikastaroa (Curso de formación)</option>
-              <option value="jardunaldia">Jardunaldia (Jornadas / Charlas)</option>
-              <option value="ekitaldia">Ekitaldia (Evento social)</option>
+              <option value="irteera">Irteera (Salida)</option>
+              <option value="ikastaroa">Ikastaroa (Curso)</option>
+              <option value="jardunaldia">Jardunaldia (Jornada)</option>
+              <option value="ekitaldia">Ekitaldia (Evento)</option>
             </select>
           </div>
           <div class="f-group">
-            <label for="ed-status">Estado de inscripción</label>
+            <label for="ed-status">Estado y visibilidad</label>
             <select id="ed-status" name="status">
-              <option value="open">🟢 Abierta (Muestra plazas disponibles)</option>
-              <option value="full">🔴 Betea / Completo (Sin plazas)</option>
-              <option value="soon">🕒 Laster / Próximamente</option>
-              <option value="closed">⚪ Itxita / Cerrada</option>
+              <option value="open">🟢 Abierta (Plazas e inscripción)</option>
+              <option value="full">🔴 Betea / Completo</option>
+              <option value="soon">🕒 Próximamente (Laster)</option>
+              <option value="closed">⚪ Cerrada / Finalizada</option>
+              <option value="hidden">🙈 Oculta (Solo visible en Backoffice)</option>
             </select>
           </div>
         </div>
@@ -938,29 +352,44 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
       </fieldset>
 
       <fieldset>
-        <legend>2 · Fechas, Plazas y Fotografía</legend>
+        <legend>2 · Fechas Estructuradas (Calendario Interactivo) y Plazas</legend>
+        <div class="f-grid3">
+          <div class="f-group">
+            <label for="ed-start-date">Fecha inicio *</label>
+            <input id="ed-start-date" name="start_date" type="date" required>
+          </div>
+          <div class="f-group">
+            <label for="ed-end-date">Fecha fin</label>
+            <input id="ed-end-date" name="end_date" type="date">
+          </div>
+          <div class="f-group">
+            <label for="ed-extra-dates">Días sueltos (coma, YYYY-MM-DD)</label>
+            <input id="ed-extra-dates" name="extra_dates" type="text" placeholder="2026-11-03, 2026-11-10">
+          </div>
+        </div>
+
         <div class="f-grid2">
           <div class="f-group">
-            <label for="ed-date-eu">Etiqueta de fecha (Euskera · ej. Urria 3–4)</label>
+            <label for="ed-date-eu">Etiqueta visual (Euskera · ej. Urria 3–4)</label>
             <input id="ed-date-eu" name="date_badge_eu" type="text" required>
           </div>
           <div class="f-group">
-            <label for="ed-date-es">Etiqueta de fecha (Castellano · ej. 3–4 de octubre)</label>
+            <label for="ed-date-es">Etiqueta visual (Castellano · ej. 3–4 de octubre)</label>
             <input id="ed-date-es" name="date_badge_es" type="text" required>
           </div>
         </div>
 
         <div class="f-grid3">
           <div class="f-group">
-            <label for="ed-cal-day">Día en Calendario (ej. 12–13)</label>
+            <label for="ed-cal-day">Día en lista calendario</label>
             <input id="ed-cal-day" name="cal_day" type="text">
           </div>
           <div class="f-group">
-            <label for="ed-cal-month-eu">Mes (Euskera · ej. Iraila)</label>
+            <label for="ed-cal-month-eu">Mes (Euskera)</label>
             <input id="ed-cal-month-eu" name="cal_month_eu" type="text">
           </div>
           <div class="f-group">
-            <label for="ed-cal-month-es">Mes (Castellano · ej. Septiembre)</label>
+            <label for="ed-cal-month-es">Mes (Castellano)</label>
             <input id="ed-cal-month-es" name="cal_month_es" type="text">
           </div>
         </div>
@@ -982,55 +411,147 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
 
         <div class="f-grid2">
           <div class="f-group">
-            <label for="ed-level-eu">Nivel / Dificultad (Euskera)</label>
+            <label for="ed-level-eu">Nivel (Euskera)</label>
             <input id="ed-level-eu" name="level_eu" type="text">
           </div>
           <div class="f-group">
-            <label for="ed-level-es">Nivel / Dificultad (Castellano)</label>
+            <label for="ed-level-es">Nivel (Castellano)</label>
             <input id="ed-level-es" name="level_es" type="text">
           </div>
         </div>
 
         <div class="f-group">
-          <label for="ed-image">URL de imagen de fondo (o ruta /img/...)</label>
+          <label for="ed-image">URL de imagen o ruta /img/...</label>
           <input id="ed-image" name="image" type="text" autocorrect="off" autocapitalize="off" spellcheck="false">
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>3 · Ficha Detallada (Modal al hacer clic en la actividad)</legend>
+        <legend>3 · Detalle y Visibilidad</legend>
         <div class="f-grid2">
           <div class="f-group">
-            <label for="ed-non">Lugar / Destino (Non)</label>
+            <label for="ed-non">Lugar / Destino</label>
             <input id="ed-non" name="non" type="text">
           </div>
           <div class="f-group">
-            <label for="ed-ordutegia">Horario (Ordutegia)</label>
+            <label for="ed-ordutegia">Horario</label>
             <input id="ed-ordutegia" name="ordutegia" type="text">
           </div>
         </div>
         <div class="f-grid2">
           <div class="f-group">
-            <label for="ed-geltokiak">Paradas y horas de autobús (1 por línea)</label>
-            <textarea id="ed-geltokiak" name="geltokiak" rows="3"></textarea>
+            <label for="ed-geltokiak">Paradas autobús (1 por línea)</label>
+            <textarea id="ed-geltokiak" name="geltokiak" rows="2"></textarea>
           </div>
           <div class="f-group">
             <label for="ed-prezioa">Precios (1 por línea)</label>
-            <textarea id="ed-prezioa" name="prezioa" rows="3"></textarea>
+            <textarea id="ed-prezioa" name="prezioa" rows="2"></textarea>
           </div>
         </div>
-        <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.4rem">
-          <label class="adm-chk"><input id="ed-cards" name="visible_in_cards" type="checkbox"><span>Mostrar tarjeta visual en la web</span></label>
-          <label class="adm-chk"><input id="ed-cal" name="visible_in_calendar" type="checkbox"><span>Mostrar fila en el Calendario</span></label>
-          <label class="adm-chk"><input id="ed-reg" name="registration_enabled" type="checkbox"><span>Activar formulario de inscripción online</span></label>
+        <div style="display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:.3rem">
+          <label class="adm-chk"><input id="ed-cards" name="visible_in_cards" type="checkbox"><span>Mostrar tarjeta</span></label>
+          <label class="adm-chk"><input id="ed-cal" name="visible_in_calendar" type="checkbox"><span>Mostrar en Calendario</span></label>
+          <label class="adm-chk"><input id="ed-reg" name="registration_enabled" type="checkbox"><span>Inscripción online activa</span></label>
         </div>
       </fieldset>
 
-      <div style="display:flex;justify-content:flex-end;gap:.75rem;margin-top:1rem">
-        <button type="submit" class="btn-adm btn-adm--primary">Guardar y publicar cambios en vivo</button>
+      <div style="display:flex;justify-content:flex-end;gap:.75rem;margin-top:.6rem">
+        <button type="submit" class="btn-adm btn-adm--primary">Guardar actividad</button>
       </div>
     </form>
   </dialog>
+
+  <!-- MODAL CRÓNICA -->
+  <dialog id="chronicleDialog" closedby="any" aria-labelledby="chDialogTitle">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:.8rem">
+      <h2 id="chDialogTitle" style="font-family:var(--display);text-transform:uppercase;font-size:1.6rem">Publicar / Editar Crónica</h2>
+      <button type="button" id="closeChDialogBtn" class="btn-adm btn-adm--edit">Cerrar &times;</button>
+    </div>
+    <form id="chronicleForm">
+      <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem">
+        <label class="adm-chk"><input id="ch-enabled" type="checkbox"><span>Publicar crónica en la web pública (sección Kronikak/Crónicas y Calendario)</span></label>
+      </div>
+      <div class="f-grid3">
+        <div class="f-group">
+          <label for="ch-date">Fecha publicación</label>
+          <input id="ch-date" type="date">
+        </div>
+        <div class="f-group">
+          <label for="ch-author">Autor / Responsable</label>
+          <input id="ch-author" type="text" placeholder="Ej. BMT / Jon Agirre">
+        </div>
+        <div class="f-group">
+          <label for="ch-att">Nº Asistentes</label>
+          <input id="ch-att" type="number" min="0">
+        </div>
+      </div>
+      <div class="f-grid2">
+        <div class="f-group">
+          <label for="ch-title-eu">Titular crónica (Euskera)</label>
+          <input id="ch-title-eu" type="text">
+        </div>
+        <div class="f-group">
+          <label for="ch-title-es">Titular crónica (Castellano)</label>
+          <input id="ch-title-es" type="text">
+        </div>
+      </div>
+      <div class="f-grid2">
+        <div class="f-group">
+          <label for="ch-body-eu">Relato (Euskera)</label>
+          <textarea id="ch-body-eu" rows="6"></textarea>
+        </div>
+        <div class="f-group">
+          <label for="ch-body-es">Relato (Castellano)</label>
+          <textarea id="ch-body-es" rows="6"></textarea>
+        </div>
+      </div>
+      <div class="f-grid2">
+        <div class="f-group">
+          <label for="ch-album">Álbum de galería vinculado</label>
+          <select id="ch-album"></select>
+        </div>
+        <div class="f-group">
+          <label for="ch-wiki">Enlace track Wikiloc</label>
+          <input id="ch-wiki" type="url" placeholder="https://es.wikiloc.com/...">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:.65rem;margin-top:.8rem">
+        <button type="submit" class="btn-adm btn-adm--primary">Guardar crónica</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL ÁLBUM GALERÍA -->
+  <dialog id="albumDialog" closedby="any" class="dialog-wide" aria-labelledby="albDialogTitle">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:.8rem">
+      <h2 id="albDialogTitle" style="font-family:var(--display);text-transform:uppercase;font-size:1.6rem">Editar Álbum</h2>
+      <button type="button" id="closeAlbDialogBtn" class="btn-adm btn-adm--edit">Cerrar &times;</button>
+    </div>
+    <div id="albumDialogBody"></div>
+  </dialog>
+
+  <!-- MODAL LICENCIA FEDERATIVA -->
+  <dialog id="federationDialog" closedby="any" class="dialog-wide" aria-labelledby="fedDialogTitle">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:.8rem">
+      <h2 id="fedDialogTitle" style="font-family:var(--display);text-transform:uppercase;font-size:1.6rem">Tramitar Licencia Federativa</h2>
+      <button type="button" id="closeFedDialogBtn" class="btn-adm btn-adm--edit">Cerrar &times;</button>
+    </div>
+    <div id="fedDialogBody"></div>
+  </dialog>
+
+  <!-- DIALOGO GENÉRICO REUTILIZABLE (IMPORTACIÓN / EXPORTACIÓN / CONFIRMACIÓN) -->
+  <dialog id="admGenericDialog" closedby="any" class="dialog-wide" aria-labelledby="genDialogTitle">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:.8rem">
+      <h2 id="genDialogTitle" style="font-family:var(--display);text-transform:uppercase;font-size:1.55rem">Acción</h2>
+      <button type="button" id="closeGenDialogBtn" class="btn-adm btn-adm--edit">Cerrar &times;</button>
+    </div>
+    <div id="genDialogBody"></div>
+  </dialog>
+
+  <!-- DRAWER LATERAL FICHA DE SOCIO -->
+  <div class="adm-scrim" id="memberDrawerScrim" hidden>
+    <aside class="adm-drawer" role="dialog" aria-modal="true" aria-label="Ficha de socio" id="memberDrawerContent"></aside>
+  </div>
 
   <div class="adm-toast" id="adminToast" role="status" aria-live="polite"></div>
 

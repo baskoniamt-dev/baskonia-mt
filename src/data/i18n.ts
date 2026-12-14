@@ -499,5 +499,19 @@ export const I18N_ES: Record<string, string> = {
 "Datak: ":"Fechas: ",
 "Gau kopurua: ":"Número de noches: ",
 "Ez da lagunik sartu":"No se han introducido personas",
-"+ Diru gordailua: 12 EUR (derrigorrezkoa, erreserba-egunean ordaintzekoa eta itzulgarria).":"+ Fianza: 12 EUR (obligatoria, se paga el día de la reserva y es reembolsable)."
+"+ Diru gordailua: 12 EUR (derrigorrezkoa, erreserba-egunean ordaintzekoa eta itzulgarria).":"+ Fianza: 12 EUR (obligatoria, se paga el día de la reserva y es reembolsable).",
+"Datozenak":"Próximas",
+"Kronikak":"Crónicas",
+"Guztiak":"Todas",
+"Ekitaldiak":"Eventos",
+"Hileko egutegia":"Vista mensual",
+"Urteko egutegia":"Vista anual",
+"Egutegi ofiziala deskargatu":"Descargar calendario oficial",
+"Gure mendi-irteeren, ikastaroen eta elkarte-bizitzaren une onenak, albumka eta urteka antolatuta.":"Los mejores momentos de nuestras salidas, cursos y vida del club, organizados por álbumes y años.",
+"Aukeratu zure lizentzia eta ikusi klubeko kuota eta estalduraren aurrekontua.":"Elige tu licencia y consulta el presupuesto completo con la cuota del club.",
+"1 · Klubeko egoera":"1 · Situación en el club",
+"2 · Lizentzia mota":"2 · Tipo de licencia",
+"3 · Estaldura-eremua":"3 · Ámbito de cobertura",
+"4 · Gehigarriak (aukerakoak)":"4 · Suplementos (opcionales)",
+"5 · Zure datuak":"5 · Tus datos"
 };
