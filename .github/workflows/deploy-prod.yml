@@ -71,8 +71,8 @@ jobs:
           PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
 
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Install lftp and sshpass
+        run: sudo apt-get update && sudo apt-get install -y lftp sshpass
 
       - name: Mirror dist/ to IONOS via SFTP
         shell: bash
@@ -83,9 +83,37 @@ jobs:
           IONOS_SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
           IONOS_REMOTE_DIR: ${{ secrets.IONOS_REMOTE_DIR || vars.IONOS_REMOTE_DIR }}
         run: |
-          PORT="${IONOS_SFTP_PORT:-22}"
-          export LFTP_PASSWORD="$IONOS_SFTP_PASSWORD"
-          MIRROR_OPTS="--reverse --verbose --parallel=4"
+          trim() {
+            local v="$1"
+            v="${v#"${v%%[![:space:]]*}"}"
+            v="${v%"${v##*[![:space:]]}"}"
+            printf '%s' "$v"
+          }
+
+          HOST="$(trim "$IONOS_SFTP_HOST")"
+          HOST="${HOST#sftp://}"
+          HOST="${HOST#ftp://}"
+          HOST="${HOST%/}"
+          USER="$(trim "$IONOS_SFTP_USER")"
+          PORT="$(trim "${IONOS_SFTP_PORT:-}")"
+          PORT="${PORT:-22}"
+          REMOTE_DIR="$(trim "$IONOS_REMOTE_DIR")"
+
+          export SSHPASS="$IONOS_SFTP_PASSWORD"
+
+          echo "Verificando conexion SFTP contra IONOS (puerto $PORT)..."
+          if ! sshpass -e sftp -P "$PORT" \
+            -o StrictHostKeyChecking=no \
+            -o UserKnownHostsFile=/dev/null \
+            -o PubkeyAuthentication=no \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o ConnectTimeout=15 \
+            -b - "${USER}@${HOST}" <<< "pwd"; then
+            echo "::error::Fallo la autenticacion SFTP con IONOS. Comprueba IONOS_SFTP_HOST, IONOS_SFTP_USER e IONOS_SFTP_PASSWORD en el environment 'prod'."
+            exit 1
+          fi
+
+          MIRROR_OPTS="--reverse --verbose --no-perms --no-umask --parallel=1"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             echo "::notice::Ejecutando en modo DRY RUN (no se subira ni borrara nada en IONOS)."
             MIRROR_OPTS="$MIRROR_OPTS --dry-run"
@@ -94,15 +122,16 @@ jobs:
             MIRROR_OPTS="$MIRROR_OPTS --delete"
           fi
           MKDIR_CMD=""
-          if [ "$IONOS_REMOTE_DIR" != "/" ] && [ "$IONOS_REMOTE_DIR" != "." ]; then
-            MKDIR_CMD="mkdir -f -p \"$IONOS_REMOTE_DIR\""
+          if [ "$REMOTE_DIR" != "/" ] && [ "$REMOTE_DIR" != "." ]; then
+            MKDIR_CMD="mkdir -f -p \"$REMOTE_DIR\""
           fi
-          lftp --env-password -u "$IONOS_SFTP_USER" "sftp://$IONOS_SFTP_HOST:$PORT" <<EOF
+
+          lftp -u "${USER},DUMMY" "sftp://${HOST}:${PORT}" <<EOF
           set cmd:fail-exit yes
-          set sftp:auto-confirm yes
+          set sftp:connect-program "sshpass -e ssh -a -x -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive"
           set net:max-retries 2
           set net:reconnect-interval-base 5
           $MKDIR_CMD
-          mirror $MIRROR_OPTS ./dist "$IONOS_REMOTE_DIR" --exclude-glob .well-known/ --exclude-glob logs/ --exclude-glob cgi-bin/ --exclude-glob clickandbuilds/ --exclude-glob .htaccess
+          mirror $MIRROR_OPTS ./dist "$REMOTE_DIR" --exclude-glob .well-known/ --exclude-glob logs/ --exclude-glob cgi-bin/ --exclude-glob clickandbuilds/ --exclude-glob .htaccess
           bye
           EOF
