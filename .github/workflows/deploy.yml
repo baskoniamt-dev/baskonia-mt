@@ -1,4 +1,4 @@
-name: Deploy Baskonia Mendi Taldea Web
+name: Deploy Testing (GitHub Pages)
 
 on:
   push:
@@ -17,9 +17,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: test
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Validate test Supabase secrets presence
+        env:
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$PUBLIC_SUPABASE_URL" ] || [ -z "$PUBLIC_SUPABASE_ANON_KEY" ]; then
+            echo "::warning::Faltan PUBLIC_SUPABASE_URL o PUBLIC_SUPABASE_ANON_KEY en el environment 'test'. Se compilara en modo local sin login."
+          else
+            echo "Secrets de Supabase del environment 'test' detectados correctamente."
+          fi
 
       - name: Setup Pages
         id: pages

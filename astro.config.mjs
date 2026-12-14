@@ -80,7 +80,7 @@ function googlePhotosDevProxy() {
 }
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://jurrutxurtu.github.io',
+  site: process.env.SITE_URL || 'https://baskoniamt-dev.github.io',
   base: process.env.BASE_PATH || '/',
   compressHTML: true,
   vite: {

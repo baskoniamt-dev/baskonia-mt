@@ -8,22 +8,26 @@ on:
 jobs:
   ping-supabase:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [test, production]
+    environment: ${{ matrix.env }}
     steps:
-      - name: Ping Supabase REST API
+      - name: Ping Supabase REST API (${{ matrix.env }})
         env:
           SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "Supabase secrets not configured; skipping keepalive ping."
+            echo "Supabase secrets not configured for environment '${{ matrix.env }}'; skipping keepalive ping."
             exit 0
           fi
           STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
             -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
             "$SUPABASE_URL/rest/v1/site_settings?select=id&limit=1")
-          echo "Supabase keepalive HTTP status: $STATUS"
+          echo "Supabase keepalive (${{ matrix.env }}) HTTP status: $STATUS"
           if [ "$STATUS" -ge 400 ]; then
-            echo "Keepalive ping failed with HTTP $STATUS"
+            echo "Keepalive ping failed for '${{ matrix.env }}' with HTTP $STATUS"
             exit 1
           fi

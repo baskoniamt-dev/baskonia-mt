@@ -1,6 +1,6 @@
 # Baskonia Mendi Taldea · Web & Backoffice
 
-Plataforma web oficial y panel de administración (**Backoffice**) de **Baskonia Mendi Taldea** (Basauri · 1913), diseñada bajo una arquitectura *Jamstack / Serverless* de mantenimiento cero, bilingüe (Euskera / Castellano) y con soporte de aplicación instalable (PWA).adFSD
+Plataforma web oficial y panel de administración (**Backoffice**) de **Baskonia Mendi Taldea** (Basauri · 1913), diseñada bajo una arquitectura *Jamstack / Serverless* de mantenimiento cero, bilingüe (Euskera / Castellano) y con soporte de aplicación instalable (PWA).
 
 ---
 
@@ -14,13 +14,13 @@ flowchart TB
     end
 
     subgraph DNS_CDN["🌐 Dominio y Distribución Estática"]
-        IONOS["IONOS DNS<br/>(baskoniamt.com)"]
-        Pages["GitHub Pages / Cloudflare Pages<br/>(Hosting Estático CDN + HTTPS)"]
+        IONOS["IONOS Hosting / DNS<br/>(baskoniamt.com)"]
+        Pages["GitHub Pages<br/>(Testing Estático CDN + HTTPS)"]
     end
 
     subgraph Repo_CI["⚙️ Código y Automatización (GitOps)"]
-        GitHub["Repositorio GitHub<br/>(jurrutxurtu/baskonia-mt)"]
-        Actions["GitHub Actions<br/>(CI/CD Build Pipeline)"]
+        GitHub["Repositorio GitHub<br/>(baskoniamt-dev/baskonia-mt)"]
+        Actions["GitHub Actions<br/>(CI/CD Test + Prod SFTP)"]
         Astro["Astro 5 + TypeScript<br/>(Generador Web & Componentes)"]
     end
 
@@ -51,8 +51,8 @@ flowchart TB
 | Elemento / Tecnología | Rol dentro de la arquitectura |
 | :--- | :--- |
 | **[Astro](https://astro.build/) + TypeScript** | **Framework Web y Generador Estático (SSG).** Estructura la web en páginas (`/` y `/admin`), componentes reutilizables (`Modals.astro`), estilos limpios y módulos tipados de datos (`bmtDefaultData.ts`, `i18n.ts`), generando HTML estático ligero sin sobrecarga innecesaria en el navegador. |
-| **GitHub (`jurrutxurtu/baskonia-mt`)** | **Fuente única de verdad del código y activos estáticos.** Almacena el código fuente, las fotografías históricas/anuales optimizadas (`public/img/`), el esquema SQL (`supabase/schema.sql`) y la definición del pipeline de despliegue. |
-| **GitHub Actions (`deploy.yml`)** | **Pipeline CI/CD automatizado.** Ante cada `push` a la rama `main`, levanta un entorno Node.js limpio, instala dependencias (`npm ci`), compila el proyecto con Astro (`npm run build`) inyectando la ruta base y variables de entorno, y publica el artefacto resultante. |
+| **GitHub (`baskoniamt-dev/baskonia-mt`)** | **Fuente única de verdad del código y activos estáticos.** Almacena el código fuente, las fotografías históricas/anuales optimizadas (`public/img/`), el esquema SQL (`supabase/schema.sql`) y la definición de los pipelines de despliegue (`test` y `production`). |
+| **GitHub Actions (`deploy.yml` / `deploy-prod.yml`)** | **Pipelines CI/CD separados por entorno.** `deploy.yml` (environment `test`) compila y publica automáticamente en GitHub Pages tras cada `push` a `main`; `deploy-prod.yml` (environment `production`) se ejecuta bajo demanda y sube `./dist` a IONOS (`baskoniamt.com`) vía SFTP. |
 | **GitHub Pages / Cloudflare Pages** | **Hosting Estático Global (CDN) y SSL.** Sirve los archivos estáticos compilados (`dist/`) con alta disponibilidad, coste 0 € y renovación automática de certificados HTTPS, eliminando la necesidad de mantener servidores PHP/Apache o actualizar plugins como en WordPress. |
 | **Supabase (PostgreSQL + RLS)** | **Backend-as-a-Service (Base de datos en tiempo real).** Almacena los datos dinámicos que cambian sin necesidad de recompilar la web: salidas y cursos (`activities`), contador de plazas ocupadas, inscripciones de socios (`izena_emateak`), disponibilidad del material de invierno (`materials`), rutas de Wikiloc (`wikiloc_routes`) y ajustes del club (`site_settings`). |
 | **Capa Híbrida (`bmtStore.ts`)** | **Adaptador de datos con almacenamiento local.** Abstrae el acceso a datos: si las credenciales de Supabase están configuradas, opera contra PostgreSQL en la nube; si no están definidas, persiste y sincroniza mediante `localStorage` y `BroadcastChannel`. |
@@ -65,7 +65,10 @@ flowchart TB
 
 ```text
 baskoniamt/
-├── .github/workflows/deploy.yml   # Pipeline CI/CD para publicación automática en GitHub Pages
+├── .github/workflows/
+│   ├── deploy.yml                 # CI/CD Testing automático en GitHub Pages (env: test)
+│   ├── deploy-prod.yml            # Despliegue manual a IONOS por SFTP (env: production)
+│   └── supabase-keepalive.yml     # Cron anti-pausa cada 5 días para test y production
 ├── public/
 │   ├── img/                       # Activos gráficos organizados (aterpea, galeria 2025/2026, materiala, denda, docs)
 │   ├── manifest.json              # Manifiesto Web App (PWA)
