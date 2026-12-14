@@ -87,9 +87,8 @@ export function createGalleryModule(ctx: AdminCtx) {
                   draft.source_url || ''
                 )}" placeholder="https://photos.app.goo.gl/...">
                 <button type="button" id="albSyncGpBtn" class="btn-adm btn-adm--primary">🔄 Sincronizar Google Photos</button>
-                <button type="button" id="albTestLocalBtn" class="btn-adm btn-adm--edit" title="Carga fotos reales de muestra del club sin necesitar enlace público">🧪 Cargar álbum prueba local</button>
               </div>
-              <span class="f-hint">En local usa el proxy de desarrollo; en producción usa la Edge Function <code>sync-google-photos</code>. Si Google bloquea o no tienes enlace a mano, puedes añadir fotos locales o el álbum de prueba.</span>
+              <span class="f-hint">Puedes sincronizar un enlace compartido de Google Photos (si la Edge Function está desplegada) o subir fotos directamente abajo a la nube del club.</span>
             </div>
             <div id="albSyncStatus" class="adm-notice" style="display:none"></div>
           </fieldset>
@@ -156,7 +155,7 @@ export function createGalleryModule(ctx: AdminCtx) {
                   </div>`
                       )
                       .join('')
-                  : '<p class="f-hint">Todavía no hay fotos en este álbum. Sincroniza un enlace de Google Photos, carga el álbum de prueba o sube fotos locales.</p>'
+                  : '<p class="f-hint">Todavía no hay fotos en este álbum. Sube fotos desde tu dispositivo, añade URLs externas o sincroniza un enlace de Google Photos.</p>'
               }
             </div>
           </fieldset>
@@ -218,29 +217,6 @@ export function createGalleryModule(ctx: AdminCtx) {
           stEl.className = 'adm-notice bad';
           stEl.textContent = err?.message || 'No se pudo sincronizar el álbum.';
         }
-      };
-
-      document.getElementById('albTestLocalBtn')!.onclick = () => {
-        readFieldsIntoDraft();
-        const samplePhotos: GalleryPhoto[] = [1, 2, 3, 4, 5, 6].map((n) => ({
-          id: `loc-test-${Date.now()}-${n}`,
-          url: `/img/galeria/2026/foto-0${n}.jpg`,
-          thumb_url: `/img/galeria/2026/foto-0${n}.jpg`,
-          caption_eu: draft.title_eu || 'Irteerako argazkia',
-          caption_es: draft.title_es || 'Foto de salida'
-        }));
-        draft.photos = [...draft.photos, ...samplePhotos];
-        if (!draft.title_eu) {
-          draft.title_eu = 'Gorbeia · Proba lokala (Google Photos sim.)';
-          draft.title_es = 'Gorbea · Álbum de prueba local';
-        }
-        if (!draft.cover_url) draft.cover_url = samplePhotos[0].url;
-        draft.synced_at = new Date().toISOString();
-        drawModal();
-        const st2 = document.getElementById('albSyncStatus')!;
-        st2.style.display = 'block';
-        st2.className = 'adm-notice ok';
-        st2.textContent = 'Cargadas 6 fotos locales de prueba en el álbum sin necesidad de enlace externo.';
       };
 
       document.getElementById('albUploadFiles')!.onchange = async (ev) => {

@@ -455,7 +455,6 @@ export const I18N_ES: Record<string, string> = {
 "Klubeko kuota":"Cuota del club",
 "Bete izena, abizenak eta e-posta mesedez.":"Por favor, rellena el nombre, los apellidos y el correo electrónico.",
 "Bidaltzen…":"Enviando…",
-"(Demo modua — Supabase konfiguratu gabe. Ez da benetan gorde.)":"(Modo demo — Supabase sin configurar. No se ha guardado realmente.)",
 "Mesedez, idatzi zure izena.":"Por favor, escribe tu nombre.",
 "Aplikazioa instalatuta duzu. Ondo etorri!":"Ya tienes la aplicación instalada. ¡Bienvenido/a!",
 "Instalatu ordenagailuan":"Instalar en el ordenador",

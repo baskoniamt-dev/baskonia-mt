@@ -610,10 +610,6 @@
   .btn--sm{padding:.52rem .95rem;font-size:.74rem}
   .mat-stock{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:.22rem .6rem;border-radius:999px;margin-top:.35rem;background:rgba(62,142,90,.13);color:var(--ok);border:1px solid rgba(62,142,90,.3)}
   .mat-stock.out{background:rgba(192,73,43,.13);color:var(--full);border-color:rgba(192,73,43,.3)}
-  .demo-bar{position:fixed;bottom:16px;right:16px;z-index:85;display:flex;align-items:center;gap:.6rem;background:rgba(23,21,19,.94);color:#fff;padding:.55rem .95rem;border-radius:999px;border:1.5px solid var(--yellow);box-shadow:0 14px 34px -10px rgba(0,0,0,.65);backdrop-filter:blur(8px);font-size:.78rem;font-weight:700}
-  .demo-bar__dot{width:8px;height:8px;border-radius:50%;background:#3E8E5A;box-shadow:0 0 0 4px rgba(62,142,90,.25)}
-  .demo-bar a{background:var(--yellow);color:var(--black);padding:.32rem .75rem;border-radius:999px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.7rem;transition:background .2s,transform .2s}
-  .demo-bar a:hover{background:var(--yellow-2);transform:translateY(-1px)}
 
   /* ===== CONMUTADOR PRÓXIMAS / CRÓNICAS Y MODAL CRÓNICA ===== */
   .sec-switch{display:inline-flex;gap:4px;padding:4px;background:var(--cream);border:1px solid var(--line);border-radius:999px;margin:1.25rem 0 1.75rem}
