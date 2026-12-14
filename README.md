@@ -51,8 +51,8 @@ flowchart TB
 | Elemento / Tecnología | Rol dentro de la arquitectura |
 | :--- | :--- |
 | **[Astro](https://astro.build/) + TypeScript** | **Framework Web y Generador Estático (SSG).** Estructura la web en páginas (`/` y `/admin`), componentes reutilizables (`Modals.astro`), estilos limpios y módulos tipados de datos (`bmtDefaultData.ts`, `i18n.ts`), generando HTML estático ligero sin sobrecarga innecesaria en el navegador. |
-| **GitHub (`baskoniamt-dev/baskonia-mt`)** | **Fuente única de verdad del código y activos estáticos.** Almacena el código fuente, las fotografías históricas/anuales optimizadas (`public/img/`), el esquema SQL (`supabase/schema.sql`) y la definición de los pipelines de despliegue (`test` y `production`). |
-| **GitHub Actions (`deploy.yml` / `deploy-prod.yml`)** | **Pipelines CI/CD separados por entorno.** `deploy.yml` (environment `test`) compila y publica automáticamente en GitHub Pages tras cada `push` a `main`; `deploy-prod.yml` (environment `production`) se ejecuta bajo demanda y sube `./dist` a IONOS (`baskoniamt.com`) vía SFTP. |
+| **GitHub (`baskoniamt-dev/baskonia-mt`)** | **Fuente única de verdad del código y activos estáticos.** Almacena el código fuente, las fotografías históricas/anuales optimizadas (`public/img/`), el esquema SQL (`supabase/schema.sql`) y la definición de los pipelines de despliegue (`test` y `prod`). |
+| **GitHub Actions (`deploy.yml` / `deploy-prod.yml`)** | **Pipelines CI/CD separados por entorno.** `deploy.yml` (environment `test`) compila y publica automáticamente en GitHub Pages tras cada `push` a `main`; `deploy-prod.yml` (environment `prod`) se ejecuta bajo demanda y sube `./dist` a IONOS (`baskoniamt.com`) vía SFTP. |
 | **GitHub Pages / Cloudflare Pages** | **Hosting Estático Global (CDN) y SSL.** Sirve los archivos estáticos compilados (`dist/`) con alta disponibilidad, coste 0 € y renovación automática de certificados HTTPS, eliminando la necesidad de mantener servidores PHP/Apache o actualizar plugins como en WordPress. |
 | **Supabase (PostgreSQL + RLS)** | **Backend-as-a-Service (Base de datos en tiempo real).** Almacena los datos dinámicos que cambian sin necesidad de recompilar la web: salidas y cursos (`activities`), contador de plazas ocupadas, inscripciones de socios (`izena_emateak`), disponibilidad del material de invierno (`materials`), rutas de Wikiloc (`wikiloc_routes`) y ajustes del club (`site_settings`). |
 | **Capa Híbrida (`bmtStore.ts`)** | **Adaptador de datos con almacenamiento local.** Abstrae el acceso a datos: si las credenciales de Supabase están configuradas, opera contra PostgreSQL en la nube; si no están definidas, persiste y sincroniza mediante `localStorage` y `BroadcastChannel`. |
@@ -67,8 +67,8 @@ flowchart TB
 baskoniamt/
 ├── .github/workflows/
 │   ├── deploy.yml                 # CI/CD Testing automático en GitHub Pages (env: test)
-│   ├── deploy-prod.yml            # Despliegue manual a IONOS por SFTP (env: production)
-│   └── supabase-keepalive.yml     # Cron anti-pausa cada 5 días para test y production
+│   ├── deploy-prod.yml            # Despliegue manual a IONOS por SFTP (env: prod)
+│   └── supabase-keepalive.yml     # Cron anti-pausa cada 5 días para test y prod
 ├── public/
 │   ├── img/                       # Activos gráficos organizados (aterpea, galeria 2025/2026, materiala, denda, docs)
 │   ├── manifest.json              # Manifiesto Web App (PWA)

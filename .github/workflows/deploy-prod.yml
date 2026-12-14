@@ -25,7 +25,7 @@ jobs:
   deploy-production:
     runs-on: ubuntu-latest
     environment:
-      name: production
+      name: prod
       url: https://baskoniamt.com
     steps:
       - name: Validate required production secrets
@@ -46,10 +46,10 @@ jobs:
             fi
           done
           if [ -n "$MISSING" ]; then
-            echo "::error::Faltan los siguientes secretos en el environment 'production':$MISSING"
+            echo "::error::Faltan los siguientes secretos en el environment 'prod':$MISSING"
             exit 1
           fi
-          echo "Todos los secretos requeridos en 'production' estan presentes."
+          echo "Todos los secretos requeridos en 'prod' estan presentes."
 
       - name: Checkout repository
         uses: actions/checkout@v4
